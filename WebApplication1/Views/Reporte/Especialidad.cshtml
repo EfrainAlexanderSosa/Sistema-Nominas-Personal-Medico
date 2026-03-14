@@ -1,0 +1,164 @@
+﻿@model IEnumerable<WebApplication1.Models.ReporteEspecialidad>
+
+@{
+    ViewBag.Title = "Reporte por Especialidad";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-left: 4px solid #28a745;
+    }
+
+    .stats-header {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+    }
+
+    .specialty-badge {
+        background: linear-gradient(135deg, #007bff 0%, #6610f2 100%);
+        color: white;
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-fluid">
+    <h2 class="text-center mb-4">
+        <i class="fa fa-hospital"></i> Reporte por Especialidad Médica
+    </h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            <i class="fa fa-exclamation-triangle"></i> @ViewBag.Error
+        </div>
+    }
+
+    <!-- Estadísticas Generales -->
+    <div class="stats-header">
+        <div class="row">
+            <div class="col-md-6">
+                <h4><i class="fa fa-list"></i> Total Especialidades: @ViewBag.TotalEspecialidades</h4>
+            </div>
+            <div class="col-md-6">
+                <h4><i class="fa fa-money-bill-wave"></i> Total General Pagado: S/. @String.Format("{0:N2}", ViewBag.TotalGeneralPagado)</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de Especialidades -->
+    <div class="card">
+        <div class="table-container">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="thead-dark">
+                    <tr>
+                        <th><i class="fa fa-stethoscope"></i> Especialidad</th>
+                        <th class="text-center"><i class="fa fa-users"></i> Total Médicos</th>
+                        <th class="text-right"><i class="fa fa-dollar-sign"></i> Total Pagado</th>
+                        <th class="text-right"><i class="fa fa-chart-line"></i> Promedio Salario</th>
+                        <th class="text-right"><i class="fa fa-gift"></i> Total Bonos</th>
+                        <th class="text-right"><i class="fa fa-calculator"></i> Promedio por Médico</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var especialidad in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="specialty-badge">@especialidad.Especialidad</span>
+                                </td>
+                                <td class="text-center">
+                                    <span class="badge badge-primary badge-pill">@especialidad.TotalMedicos</span>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="text-success">S/. @String.Format("{0:N2}", especialidad.TotalPagado)</strong>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-info">S/. @String.Format("{0:N2}", especialidad.PromedioSalario)</span>
+                                </td>
+                                <td class="text-right">
+                                    <span class="text-warning">S/. @String.Format("{0:N2}", especialidad.TotalBonosEspecialidad)</span>
+                                </td>
+                                <td class="text-right">
+                                    <strong class="text-primary">
+                                        S/. @String.Format("{0:N2}", especialidad.TotalMedicos > 0 ? especialidad.TotalPagado / especialidad.TotalMedicos : 0)
+                                    </strong>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center">
+                                <div class="alert alert-info">
+                                    <h5><i class="fa fa-info-circle"></i> No hay datos disponibles</h5>
+                                    <p>No se encontraron especialidades registradas en el sistema.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Resumen Estadístico -->
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <h5><i class="fa fa-trophy"></i> Especialidad con Mayor Pago</h5>
+                    <p class="text-success">
+                        <strong>@Model.OrderByDescending(e => e.TotalPagado).First().Especialidad</strong><br>
+                        S/. @String.Format("{0:N2}", Model.Max(e => e.TotalPagado))
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <h5><i class="fa fa-users"></i> Especialidad con Más Médicos</h5>
+                    <p class="text-primary">
+                        <strong>@Model.OrderByDescending(e => e.TotalMedicos).First().Especialidad</strong><br>
+                        @Model.Max(e => e.TotalMedicos) médicos
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center">
+                    <h5><i class="fa fa-chart-bar"></i> Promedio General</h5>
+                    <p class="text-info">
+                        <strong>Salario Promedio:</strong><br>
+                        S/. @String.Format("{0:N2}", Model.Average(e => e.PromedioSalario))
+                    </p>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Botones de Navegación -->
+    <div class="text-center mt-4">
+        @Html.ActionLink("🔙 Volver ", "Index", "Reporte", null, new { @class = "btn btn-primary btn-lg" })
+        @Html.ActionLink("📊 Reporte General", "NominasGeneral", "Reporte", null, new { @class = "btn btn-outline-secondary btn-lg ml-2" })
+    </div>
+</div>

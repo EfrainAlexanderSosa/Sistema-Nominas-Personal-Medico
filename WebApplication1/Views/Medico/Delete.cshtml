@@ -1,0 +1,115 @@
+﻿@model WebApplication1.Models.Medico
+
+@{
+    ViewBag.Title = "Eliminar Médico";
+}
+
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-danger">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="glyphicon glyphicon-trash"></i> Eliminar Médico
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="alert alert-warning">
+                        <h4><i class="glyphicon glyphicon-warning-sign"></i> Confirmación de Eliminación</h4>
+                        <p>¿Está seguro de que desea eliminar este médico? Esta acción no se puede deshacer.</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(ViewBag.mensaje))
+                    {
+                        <div class="alert @(ViewBag.mensaje.ToString().Contains("exitosamente") ? "alert-success" : "alert-danger") alert-dismissible">
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            @ViewBag.mensaje
+                        </div>
+                    }
+
+                    <div class="well">
+                        <h4><i class="glyphicon glyphicon-user"></i> Información del Médico</h4>
+                        <hr />
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <dl class="dl-horizontal">
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.Licencia):
+                                    </dt>
+                                    <dd>
+                                        <span class="label label-primary">@Html.DisplayFor(model => model.Licencia)</span>
+                                    </dd>
+
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.Nombres):
+                                    </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.Nombres)
+                                    </dd>
+
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.Apellidos):
+                                    </dt>
+                                    <dd>
+                                        @Html.DisplayFor(model => model.Apellidos)
+                                    </dd>
+                                </dl>
+                            </div>
+                            <div class="col-md-6">
+                                <dl class="dl-horizontal">
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.Especialidad):
+                                    </dt>
+                                    <dd>
+                                        <span class="label label-info">@Html.DisplayFor(model => model.Especialidad)</span>
+                                    </dd>
+
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.AniosExperiencia):
+                                    </dt>
+                                    <dd>
+                                        <span class="badge">@Html.DisplayFor(model => model.AniosExperiencia) años</span>
+                                    </dd>
+
+                                    <dt>
+                                        @Html.DisplayNameFor(model => model.Hospital):
+                                    </dt>
+                                    <dd>
+                                        <small>@Html.DisplayFor(model => model.Hospital)</small>
+                                    </dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm("Delete", "Medico", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.Licencia)
+
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('¿Confirma que desea eliminar este médico?');">
+                                <i class="glyphicon glyphicon-trash"></i> Confirmar Eliminación
+                            </button>
+                            @Html.ActionLink("Cancelar", "Listar", null, new { @class = "btn btn-default btn-lg" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Auto-cerrar alertas después de 5 segundos
+            setTimeout(function() {
+                $('.alert').fadeOut('slow');
+            }, 5000);
+        });
+    </script>
+}

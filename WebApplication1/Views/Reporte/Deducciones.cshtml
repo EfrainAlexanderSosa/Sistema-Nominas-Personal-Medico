@@ -1,0 +1,29 @@
+﻿@model IEnumerable<WebApplication1.Models.ReporteDeducciones>
+@{
+    ViewBag.Title = "Reporte de Deducciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Reporte de Deducciones</h2>
+@if (ViewBag.Error != null)
+{<div class="alert alert-danger">@ViewBag.Error</div>}
+<p><strong>Médicos con Deducciones:</strong> @ViewBag.TotalMedicosConDeducciones</p>
+<p><strong>Total Deducciones:</strong> S/. @String.Format("{0:N2}", ViewBag.TotalDeducciones)</p>
+<table class="table table-striped">
+    <thead><tr><th>Licencia</th><th>Nombre</th><th>Total Deducciones</th><th>Salario Promedio</th><th>% Deducción</th></tr></thead>
+    <tbody>
+        @foreach (var d in Model)
+        {
+            <tr>
+                <td>@d.LicenciaMedico</td>
+                <td>@d.NombreMedico</td>
+                <td>S/. @String.Format("{0:N2}", d.TotalDeducciones)</td>
+                <td>S/. @String.Format("{0:N2}", d.SalarioPromedio)</td>
+                <td>@String.Format("{0:N2} %", d.PorcentajeDeduccion)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div style="margin-top: 20px;">
+    @Html.ActionLink("🔙 Volver ", "Index", "Reporte", null, new { @class = "btn btn-primary" })
+</div>
+```

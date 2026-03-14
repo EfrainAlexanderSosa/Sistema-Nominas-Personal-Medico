@@ -1,0 +1,277 @@
+﻿@model WebApplication1.Models.Medico
+
+@{
+    ViewBag.Title = "Registrar Médico";
+}
+
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+<style>
+    /* Estilos rápidos para mejorar apariencia (mueve a Site.css si quieres) */
+    .form-panel {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0,0,0,.08);
+        background: #fff;
+    }
+
+    fieldset {
+        margin-bottom: 18px;
+        padding: 12px 16px;
+        border: 1px solid #e6e6e6;
+        border-radius: 5px;
+    }
+
+    legend {
+        font-size: 16px;
+        font-weight: 600;
+        width: auto;
+        padding: 0 6px;
+    }
+
+    .help-small {
+        font-size: 12px;
+        color: #6c757d;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .btn-row {
+        margin-top: 12px;
+    }
+
+    .required-star {
+        color: #d9534f;
+        margin-left: 4px;
+    }
+
+    .validation-summary-errors {
+        margin-bottom: 12px;
+    }
+</style>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-10 col-md-offset-1">
+            <div class="panel panel-info form-panel">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="glyphicon glyphicon-plus"></i> Registrar Nuevo Médico
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (!string.IsNullOrEmpty(ViewBag.mensaje))
+                    {
+                        <div class="alert @(ViewBag.mensaje.ToString().Contains("exitosamente") ? "alert-success" : "alert-danger") alert-dismissible">
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            @Html.Raw(ViewBag.mensaje)
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Create", "Medico", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger validation-summary-errors" })
+
+                        <div class="row">
+                            <!-- COLUMNA IZQUIERDA: DATOS BÁSICOS -->
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <legend class="text-primary"><i class="glyphicon glyphicon-user"></i> Datos Básicos</legend>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Licencia, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.Licencia, new { @class = "form-control", placeholder = "Ingrese 6 dígitos", maxlength = "6", id = "Licencia" })
+                                        @Html.ValidationMessageFor(m => m.Licencia, "", new { @class = "text-danger" })
+                                        <span class="help-small">La licencia debe tener exactamente 6 dígitos numéricos</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Nombres, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.Nombres, new { @class = "form-control", placeholder = "Ej: Juan Carlos", id = "Nombres" })
+                                        @Html.ValidationMessageFor(m => m.Nombres, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Apellidos, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.Apellidos, new { @class = "form-control", placeholder = "Ej: Pérez López", id = "Apellidos" })
+                                        @Html.ValidationMessageFor(m => m.Apellidos, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Especialidad, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.Especialidad, new { @class = "form-control", placeholder = "Ej: Cardiología, Pediatría" })
+                                        @Html.ValidationMessageFor(m => m.Especialidad, "", new { @class = "text-danger" })
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.AniosExperiencia, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.AniosExperiencia, new { @class = "form-control", type = "number", min = "1", max = "50", value = "1" })
+                                        @Html.ValidationMessageFor(m => m.AniosExperiencia, "", new { @class = "text-danger" })
+                                        <span class="help-small">Años de experiencia (entre 1 y 50)</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.Hospital, htmlAttributes: new { @class = "control-label" })
+                                        @Html.DropDownListFor(m => m.Hospital,
+                                            new SelectList(new[] {
+                                                "Hospital Nacional Dos de Mayo",
+                                                "Hospital Rebagliati",
+                                                "Hospital Almenara",
+                                                "Hospital del Niño",
+                                                "Hospital Loayza",
+                                                "Hospital Nacional Arzobispo Loayza",
+                                                "Hospital Cayetano Heredia",
+                                                "Hospital Nacional Hipólito Unanue"
+                                            }),
+                                            "-- Seleccione un hospital --",
+                                            new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(m => m.Hospital, "", new { @class = "text-danger" })
+                                    </div>
+                                </fieldset>
+                            </div>
+
+                            <!-- COLUMNA DERECHA: DOCUMENTACIÓN PROFESIONAL -->
+                            <div class="col-md-6">
+                                <fieldset>
+                                    <legend class="text-primary"><i class="glyphicon glyphicon-education"></i> Documentación Profesional</legend>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.TituloProfesional, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.TituloProfesional, new { @class = "form-control", placeholder = "Ej: Médico Cirujano" })
+                                        @Html.ValidationMessageFor(m => m.TituloProfesional, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.UniversidadTitulo, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.UniversidadTitulo, new { @class = "form-control", placeholder = "Universidad donde obtuvo el título" })
+                                        @Html.ValidationMessageFor(m => m.UniversidadTitulo, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.AnioTitulacion, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.AnioTitulacion, new { @class = "form-control", type = "number", min = "1950", max = "2025", placeholder = "Ej: 2010" })
+                                        @Html.ValidationMessageFor(m => m.AnioTitulacion, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(m => m.TieneMaestria, new { id = "checkMaestria" })
+                                                @Html.DisplayNameFor(m => m.TieneMaestria)
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div id="divMaestria" style="display:none;">
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.Maestria, htmlAttributes: new { @class = "control-label" })
+                                            @Html.TextBoxFor(m => m.Maestria, new { @class = "form-control", placeholder = "Nombre de la maestría", id = "Maestria" })
+                                            @Html.ValidationMessageFor(m => m.Maestria, "", new { @class = "text-danger" })
+                                        </div>
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(m => m.UniversidadMaestria, htmlAttributes: new { @class = "control-label" })
+                                            @Html.TextBoxFor(m => m.UniversidadMaestria, new { @class = "form-control", placeholder = "Universidad de la maestría", id = "UniversidadMaestria" })
+                                            @Html.ValidationMessageFor(m => m.UniversidadMaestria, "", new { @class = "text-danger" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.RNE, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.RNE, new { @class = "form-control", placeholder = "Registro Nacional de Especialista" })
+                                        @Html.ValidationMessageFor(m => m.RNE, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional</span>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </div> <!-- /row -->
+
+                        <!-- DATOS LABORALES (ANCHO COMPLETO) -->
+                        <fieldset>
+                            <legend class="text-primary"><i class="glyphicon glyphicon-briefcase"></i> Datos Laborales</legend>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.FechaIngreso, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.FechaIngreso, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                                        @Html.ValidationMessageFor(m => m.FechaIngreso, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional - Fecha de ingreso al hospital</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.TipoAFP, htmlAttributes: new { @class = "control-label" })
+                                        @Html.DropDownListFor(m => m.TipoAFP, new SelectList(new[] { "", "Integra", "Prima", "Profuturo", "Habitat" }), new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(m => m.TipoAFP, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional - Para cálculo AFP</span>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.CUSPP, htmlAttributes: new { @class = "control-label" })
+                                        @Html.TextBoxFor(m => m.CUSPP, new { @class = "form-control", placeholder = "Código CUSPP" })
+                                        @Html.ValidationMessageFor(m => m.CUSPP, "", new { @class = "text-danger" })
+                                        <span class="help-small">Opcional</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- BOTONES -->
+                        <div class="form-group btn-row">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <button type="submit" class="btn btn-success btn-block btn-lg">
+                                        <i class="glyphicon glyphicon-floppy-disk"></i> Registrar Médico
+                                    </button>
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.ActionLink("Cancelar", "Listar", null, new { @class = "btn btn-default btn-block btn-lg" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(function () {
+            // Inicializar visibilidad de maestría según el estado actual (útil al editar)
+            function toggleMaestria() {
+                if ($('#checkMaestria').is(':checked')) {
+                    $('#divMaestria').slideDown();
+                } else {
+                    $('#divMaestria').slideUp();
+                }
+            }
+
+            toggleMaestria();
+
+            $('#checkMaestria').change(function () {
+                toggleMaestria();
+                if (!$(this).is(':checked')) {
+                    $('#Maestria').val('');
+                    $('#UniversidadMaestria').val('');
+                }
+            });
+
+            // Limitar entrada de la licencia a 6 dígitos numéricos
+            $('#Licencia').on('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '').substring(0, 6);
+            });
+        });
+    </script>
+}

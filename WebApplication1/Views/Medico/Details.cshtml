@@ -1,0 +1,137 @@
+﻿@model WebApplication1.Models.Medico
+
+@{
+    ViewBag.Title = "Detalles del Médico";
+}
+
+<link href="~/Content/Site.css" rel="stylesheet" />
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="glyphicon glyphicon-user"></i> Detalles del Médico
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="well">
+                        <div class="row">
+                            <div class="col-md-12 text-center" style="margin-bottom: 20px;">
+                                <h4>
+                                    <strong>@Html.DisplayFor(model => model.Nombres) @Html.DisplayFor(model => model.Apellidos)</strong>
+                                </h4>
+                                <p class="text-muted">
+                                    <span class="label label-info">@Html.DisplayFor(model => model.Especialidad)</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5><i class="glyphicon glyphicon-info-sign"></i> Información Personal</h5>
+                                    </div>
+                                    <div class="panel-body">
+                                        <dl>
+                                            <dt>
+                                                <i class="glyphicon glyphicon-credit-card"></i> @Html.DisplayNameFor(model => model.Licencia):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                <span class="label label-primary">@Html.DisplayFor(model => model.Licencia)</span>
+                                            </dd>
+
+                                            <dt>
+                                                <i class="glyphicon glyphicon-user"></i> @Html.DisplayNameFor(model => model.Nombres):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                @Html.DisplayFor(model => model.Nombres)
+                                            </dd>
+
+                                            <dt>
+                                                <i class="glyphicon glyphicon-user"></i> @Html.DisplayNameFor(model => model.Apellidos):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                @Html.DisplayFor(model => model.Apellidos)
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        <h5><i class="glyphicon glyphicon-briefcase"></i> Información Profesional</h5>
+                                    </div>
+                                    <div class="panel-body">
+                                        <dl>
+                                            <dt>
+                                                <i class="glyphicon glyphicon-plus-sign"></i> @Html.DisplayNameFor(model => model.Especialidad):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                <span class="label label-success">@Html.DisplayFor(model => model.Especialidad)</span>
+                                            </dd>
+
+                                            <dt>
+                                                <i class="glyphicon glyphicon-time"></i> @Html.DisplayNameFor(model => model.AniosExperiencia):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                <span class="badge">@Html.DisplayFor(model => model.AniosExperiencia) años</span>
+                                            </dd>
+
+                                            <dt>
+                                                <i class="glyphicon glyphicon-home"></i> @Html.DisplayNameFor(model => model.Hospital):
+                                            </dt>
+                                            <dd style="margin-bottom: 10px;">
+                                                <small class="text-info">@Html.DisplayFor(model => model.Hospital)</small>
+                                            </dd>
+                                        </dl>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card de experiencia -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="alert alert-info">
+                                    <h5><i class="glyphicon glyphicon-star"></i> Resumen Profesional</h5>
+                                    <p>
+                                        El Dr. <strong>@Html.DisplayFor(model => model.Nombres) @Html.DisplayFor(model => model.Apellidos)</strong>
+                                        es especialista en <strong>@Html.DisplayFor(model => model.Especialidad)</strong>
+                                        con <strong>@Html.DisplayFor(model => model.AniosExperiencia) años de experiencia</strong>
+                                        y actualmente labora en <strong>@Html.DisplayFor(model => model.Hospital)</strong>.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="text-center">
+                        <div class="btn-group" role="group">
+                            @Html.ActionLink("Editar", "Edit", new { licencia = Model.Licencia },
+                                new { @class = "btn btn-warning btn-lg", @title = "Editar médico" })
+                            @Html.ActionLink("Eliminar", "Delete", new { licencia = Model.Licencia },
+                                new { @class = "btn btn-danger btn-lg", @title = "Eliminar médico" })
+                            @Html.ActionLink("Ver Listado", "Listar", null,
+                                new { @class = "btn btn-primary btn-lg", @title = "Volver al listado" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Inicializar tooltips
+            $('[title]').tooltip();
+        });
+    </script>
+}

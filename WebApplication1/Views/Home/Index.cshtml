@@ -1,0 +1,125 @@
+﻿@{
+    ViewBag.Title = "Sistema de Gestión Médica";
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="p-5 mb-4 bg-primary bg-gradient text-white rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Sistema de Gestión Médica</h1>
+            <p class="col-md-8 fs-4">Bienvenido al sistema de gestión de personal médico y nóminas. Administre eficientemente su personal y procesos de pago.</p>
+            @Html.ActionLink("Gestionar Médicos →", "Listar", "Medico", null, new { @class = "btn btn-light btn-lg" })
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row align-items-md-stretch mb-4">
+        <div class="col-md-3">
+            <div class="h-100 p-4 bg-info bg-gradient text-white rounded-3">
+                <h2>@ViewBag.TotalMedicos</h2>
+                <p>Médicos Registrados</p>
+                @Html.ActionLink("Ver Médicos", "Listar", "Medico", null, new { @class = "btn btn-outline-light" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="h-100 p-4 bg-success bg-gradient text-white rounded-3">
+                <h2>@ViewBag.EspecialidadesUnicas</h2>
+                <p>Especialidades Médicas</p>
+                @Html.ActionLink("Ver Especialidades", "Especialidad", "Reporte", null, new { @class = "btn btn-outline-light" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="h-100 p-4 bg-warning bg-gradient text-white rounded-3">
+                <h2>@ViewBag.TotalNominas</h2>
+                <p>Nóminas Procesadas</p>
+                @Html.ActionLink("Ver Nóminas", "Index", "Nomina", null, new { @class = "btn btn-outline-light" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="h-100 p-4 bg-danger bg-gradient text-white rounded-3">
+                <h2>$@string.Format("{0:N2}", ViewBag.TotalPagado)</h2>
+                <p>Total Pagado</p>
+                @Html.ActionLink("Nueva Nómina", "CreateNomina", "Nomina", null, new { @class = "btn btn-outline-light" })
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos Rápidos -->
+    <div class="row align-items-md-stretch">
+        <div class="col-md-6">
+            <div class="h-100 p-5 text-white bg-dark rounded-3">
+                <h2>Gestión de Personal Médico</h2>
+                <p>Administre la información de su personal médico, incluyendo especialidades, años de experiencia y asignaciones hospitalarias.</p>
+                <div class="btn-group">
+                    @Html.ActionLink("Ver Listado", "Listar", "Medico", null, new { @class = "btn btn-outline-light" })
+                    @Html.ActionLink("Registrar Nuevo", "Create", "Medico", null, new { @class = "btn btn-outline-light ms-2" })
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="h-100 p-5 bg-light border rounded-3">
+                <h2>Gestión de Nóminas</h2>
+                <p>Procese y administre las nóminas del personal médico, incluyendo salarios base, bonificaciones y deducciones.</p>
+                <div class="btn-group">
+                    @Html.ActionLink("Ver Nóminas", "Index", "Nomina", null, new { @class = "btn btn-outline-secondary" })
+                    @Html.ActionLink("Crear Nómina", "CreateNomina", "Nomina", null, new { @class = "btn btn-outline-secondary ms-2" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guía Rápida -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Guía Rápida</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5>1. Gestión de Médicos</h5>
+                            <ul>
+                                <li>Registro de nuevos médicos</li>
+                                <li>Actualización de información</li>
+                                <li>Consulta de personal</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>2. Gestión de Nóminas</h5>
+                            <ul>
+                                <li>Creación de nóminas</li>
+                                <li>Cálculo de salarios</li>
+                                <li>Procesamiento de pagos</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5>3. Reportes</h5>
+                            <ul>
+                                <li>Resumen de pagos</li>
+                                <li>Estado de nóminas</li>
+                                <li>Estadísticas generales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>// Animación simple para los números en las estadísticas
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.bg-gradient');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });</script>
+}

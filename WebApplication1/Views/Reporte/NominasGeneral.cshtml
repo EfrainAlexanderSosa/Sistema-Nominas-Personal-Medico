@@ -1,0 +1,42 @@
+﻿@model IEnumerable<WebApplication1.Models.Nomina>
+@{
+    ViewBag.Title = "Reporte Nóminas General";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Reporte General de Nóminas</h2>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+<div class="mb-4">
+    <p><strong>Total Registros:</strong> @ViewBag.TotalRegistros</p>
+    <p><strong>Total Pagado:</strong> S/. @String.Format("{0:N2}", ViewBag.TotalPagado)</p>
+    <p><strong>Salario Promedio:</strong> S/. @String.Format("{0:N2}", ViewBag.PromedioSalario)</p>
+</div>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Médico</th>
+            <th>Especialidad</th>
+            <th>Fecha Pago</th>
+            <th>Total a Pagar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td>@n.NominaId</td>
+                <td>@n.NombreMedico</td>
+                <td>@n.Especialidad</td>
+                <td>@n.FechaPago.ToString("dd/MM/yyyy")</td>
+                <td>S/. @String.Format("{0:N2}", n.TotalPagar)</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div style="margin-top: 20px;">
+    @Html.ActionLink("🔙 Volver ", "Index", "Reporte", null, new { @class = "btn btn-primary" })
+</div>
+```

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<WebApplication1.Models.Nomina>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Reporte por Médico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Reporte Detallado por Médico</h2>
+@if (ViewBag.Error != null)
+{<div class="alert alert-danger">@ViewBag.Error</div>}
+<form method="get" class="form-inline mb-4">
+    <label class="mr-2" for="licencia">Seleccione Médico:</label>
+    @Html.DropDownList("licencia", (IEnumerable<SelectListItem>)ViewBag.ListaMedicos, "--Todos--", new { @class = "form-control mr-2" })
+    <button type="submit" class="btn btn-info">Filtrar</button>
+</form>
+@if (Model.Any())
+{
+    <p><strong>Nombre:</strong> @ViewBag.NombreMedico</p>
+    <p><strong>Total Nóminas:</strong> @ViewBag.TotalNominasMedico</p>
+    <p><strong>Total Pagado:</strong> S/. @String.Format("{0:N2}", ViewBag.TotalPagadoMedico)</p>
+    <table class="table table-bordered">
+        <thead><tr><th>ID</th><th>Fecha</th><th>Total a Pagar</th></tr></thead>
+        <tbody>
+            @foreach (var n in Model)
+            {
+                <tr>
+                    <td>@n.NominaId</td>
+                    <td>@n.FechaPago.ToString("dd/MM/yyyy")</td>
+                    <td>S/. @String.Format("{0:N2}", n.TotalPagar)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">No hay registros para el filtro seleccionado.</div>
+}
+<div style="margin-top: 20px;">
+    @Html.ActionLink("🔙 Volver ", "Index", "Reporte", null, new { @class = "btn btn-primary" })
+</div>

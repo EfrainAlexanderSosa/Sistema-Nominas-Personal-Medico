@@ -1,0 +1,6 @@
+@Sistema_Nominas_API_HostAddress = http://localhost:5156
+
+GET {{Sistema_Nominas_API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

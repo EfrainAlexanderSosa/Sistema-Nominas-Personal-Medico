@@ -1,0 +1,226 @@
+﻿@model WebApplication1.Models.Medico
+
+@{
+    ViewBag.Title = "Actualizar Médico";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-8 col-md-offset-2">
+            <div class="panel panel-warning">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="glyphicon glyphicon-edit"></i> Actualizar Médico
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    @if (!string.IsNullOrEmpty(ViewBag.mensaje))
+                    {
+                        <div class="alert @(ViewBag.mensaje.ToString().Contains("exitosamente") ? "alert-success" : "alert-danger") alert-dismissible">
+                            <button type="button" class="close" data-dismiss="alert">&times;</button>
+                            @ViewBag.mensaje
+                        </div>
+                    }
+
+                    @using (Html.BeginForm("Edit", "Medico", FormMethod.Post, new { @class = "form-horizontal" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        <!-- SECCIÓN: DATOS BÁSICOS -->
+                        <fieldset>
+                            <legend class="text-warning"><i class="glyphicon glyphicon-user"></i> Datos Básicos</legend>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Licencia, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.Licencia, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "background-color: #f5f5f5;" } })
+                                    @Html.ValidationMessageFor(model => model.Licencia, "", new { @class = "text-danger" })
+                                    <small class="help-block text-muted">La licencia no se puede modificar</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Nombres, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.Nombres, new { htmlAttributes = new { @class = "form-control", @placeholder = "Ingrese los nombres" } })
+                                    @Html.ValidationMessageFor(model => model.Nombres, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Apellidos, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.Apellidos, new { htmlAttributes = new { @class = "form-control", @placeholder = "Ingrese los apellidos" } })
+                                    @Html.ValidationMessageFor(model => model.Apellidos, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Especialidad, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.Especialidad,
+                                        new SelectList(new[] {
+                                            "Cardiología", "Neurología", "Traumatología", "Pediatría",
+                                            "Ginecología", "Medicina Interna", "Cirugía General",
+                                            "Dermatología", "Oftalmología", "Otorrinolaringología"
+                                        }, Model.Especialidad),
+                                        "-- Seleccione una especialidad --",
+                                        new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Especialidad, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AniosExperiencia, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.AniosExperiencia, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "1", @max = "50" } })
+                                    @Html.ValidationMessageFor(model => model.AniosExperiencia, "", new { @class = "text-danger" })
+                                    <small class="help-block">Años de experiencia (entre 1 y 50)</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Hospital, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.Hospital,
+                                        new SelectList(new[] {
+                                            "Hospital Nacional Dos de Mayo", "Hospital Rebagliati",
+                                            "Hospital Almenara", "Hospital del Niño", "Hospital Loayza",
+                                            "Hospital Nacional Arzobispo Loayza", "Hospital Cayetano Heredia",
+                                            "Hospital Nacional Hipólito Unanue"
+                                        }, Model.Hospital),
+                                        "-- Seleccione un hospital --",
+                                        new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.Hospital, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- SECCIÓN: DOCUMENTACIÓN PROFESIONAL -->
+                        <fieldset>
+                            <legend class="text-warning"><i class="glyphicon glyphicon-education"></i> Documentación Profesional <small class="text-muted">(Opcional)</small></legend>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TituloProfesional, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.TituloProfesional, new { htmlAttributes = new { @class = "form-control", @placeholder = "Ej: Médico Cirujano" } })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.UniversidadTitulo, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.UniversidadTitulo, new { htmlAttributes = new { @class = "form-control", @placeholder = "Universidad donde se tituló" } })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AnioTitulacion, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.AnioTitulacion, new { htmlAttributes = new { @class = "form-control", @type = "number", @min = "1950", @max = "2025", @placeholder = "Ej: 2010" } })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-3 col-md-9">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.TieneMaestria, new { id = "checkMaestria" })
+                                            @Html.DisplayNameFor(model => model.TieneMaestria)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="divMaestria" style="display: @(Model.TieneMaestria ? "block" : "none");">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Maestria, htmlAttributes: new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.Maestria, new { htmlAttributes = new { @class = "form-control", @placeholder = "Nombre de la maestría" } })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.UniversidadMaestria, htmlAttributes: new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.EditorFor(model => model.UniversidadMaestria, new { htmlAttributes = new { @class = "form-control", @placeholder = "Universidad de la maestría" } })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RNE, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.RNE, new { htmlAttributes = new { @class = "form-control", @placeholder = "Registro Nacional de Especialista" } })
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- SECCIÓN: DATOS LABORALES -->
+                        <fieldset>
+                            <legend class="text-warning"><i class="glyphicon glyphicon-briefcase"></i> Datos Laborales <small class="text-muted">(Opcional)</small></legend>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FechaIngreso, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.FechaIngreso, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                                    <small class="help-block">Fecha de ingreso al hospital</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TipoAFP, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.TipoAFP,
+                                        new SelectList(new[] { "Integra", "Prima", "Profuturo", "Habitat" }, Model.TipoAFP),
+                                        "-- Seleccione AFP --",
+                                        new { @class = "form-control" })
+                                    <small class="help-block">Necesario para cálculo automático de descuentos en nómina</small>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CUSPP, htmlAttributes: new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    @Html.EditorFor(model => model.CUSPP, new { htmlAttributes = new { @class = "form-control", @placeholder = "Código CUSPP de AFP" } })
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="submit" class="btn btn-warning btn-lg">
+                                    <i class="glyphicon glyphicon-floppy-disk"></i> Actualizar
+                                </button>
+                                @Html.ActionLink("Cancelar", "Listar", null, new { @class = "btn btn-default btn-lg" })
+                                @Html.ActionLink("Ver Detalles", "Details", new { licencia = Model.Licencia }, new { @class = "btn btn-info btn-lg" })
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            // Mostrar/ocultar campos de maestría
+            $('#checkMaestria').change(function () {
+                if ($(this).is(':checked')) {
+                    $('#divMaestria').slideDown();
+                } else {
+                    $('#divMaestria').slideUp();
+                }
+            });
+
+            // Auto-cerrar alertas después de 3 segundos
+            setTimeout(function () {
+                $('.alert').fadeOut('slow');
+            }, 3000);
+        });
+    </script>
+}

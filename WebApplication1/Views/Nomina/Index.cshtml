@@ -1,0 +1,54 @@
+﻿@model IEnumerable<WebApplication1.Models.Nomina>
+
+<div class="container">
+    <h2>Listado de Nóminas</h2>
+
+    <p>
+        @Html.ActionLink("Crear Nueva Nómina", "CreateNomina", null, new { @class = "btn btn-primary" })
+    </p>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombres Médico</th>
+                    <th>@Html.DisplayNameFor(model => model.FechaPago)</th>
+                    <th>@Html.DisplayNameFor(model => model.SalarioBase)</th>
+                    <th>@Html.DisplayNameFor(model => model.HorasExtra)</th>
+                    <th>@Html.DisplayNameFor(model => model.BonoGuardia)</th>
+                    <th>@Html.DisplayNameFor(model => model.BonoEspecialidad)</th>
+                    <th>@Html.DisplayNameFor(model => model.TotalPagar)</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NombreMedico)
+                            <br />
+                            <small class="text-muted">Lic: @Html.DisplayFor(modelItem => item.LicenciaMedico)</small>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaPago)</td>
+                        <td>@Html.DisplayFor(modelItem => item.SalarioBase)</td>
+                        <td>@Html.DisplayFor(modelItem => item.HorasExtra)</td>
+                        <td>@Html.DisplayFor(modelItem => item.BonoGuardia)</td>
+                        <td>@Html.DisplayFor(modelItem => item.BonoEspecialidad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.TotalPagar)</td>
+                        <td>
+                            @Html.ActionLink("Detalles", "Detalles", new { id = item.NominaId }, new { @class = "btn btn-info btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            No hay nóminas registradas.
+        </div>
+    }
+</div>

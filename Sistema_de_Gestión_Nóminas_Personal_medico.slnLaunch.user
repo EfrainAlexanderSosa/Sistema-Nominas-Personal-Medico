@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Nuevo perfil",
+    "Projects": [
+      {
+        "Path": "WebApplication1\\WebApplication1.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Sistema_Nominas_API\\Sistema_Nominas_API.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

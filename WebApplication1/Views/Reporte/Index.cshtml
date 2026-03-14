@@ -1,0 +1,269 @@
+﻿@model List<WebApplication1.Models.Nomina>
+
+@{
+    ViewBag.Title = "Dashboard de Reportes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-left: 4px solid #007bff;
+    }
+
+    .card-header {
+        background: #f8f9fa;
+        padding: 15px;
+        margin: -20px -20px 20px -20px;
+        border-radius: 8px 8px 0 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+
+        .stat-card.green {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .stat-card.orange {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: #333;
+        }
+
+        .stat-card.red {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+    .stat-number {
+        font-size: 2.5em;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .stat-label {
+        font-size: 1.1em;
+        opacity: 0.9;
+    }
+
+    .table-container {
+        max-height: 400px;
+        overflow-y: auto;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+    }
+
+    .btn-group {
+        margin-bottom: 20px;
+    }
+
+    .btn-report {
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+    .alert-info {
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+        color: #0c5460;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12">
+            <h2 class="text-center" style="margin-bottom: 30px; color: #333;">
+                <i class="fa fa-chart-bar"></i> Dashboard de Reportes Médicos
+            </h2>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    <strong>Error:</strong> @ViewBag.Error
+                </div>
+            }
+
+            <!-- Estadísticas Generales -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">@ViewBag.TotalNominas</div>
+                    <div class="stat-label">Total Nóminas</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-number">@ViewBag.TotalMedicos</div>
+                    <div class="stat-label">Total Médicos</div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-number">S/. @String.Format("{0:N2}", ViewBag.TotalPagado)</div>
+                    <div class="stat-label">Total Pagado</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-number">S/. @String.Format("{0:N2}", ViewBag.PromedioSalario)</div>
+                    <div class="stat-label">Promedio Salario</div>
+                </div>
+            </div>
+
+            <!-- Botones de Navegación a Reportes -->
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fa fa-list"></i> Reportes Disponibles</h4>
+                </div>
+                <div class="btn-group-vertical" style="width: 100%;">
+                    <div class="row">
+                        <div class="col-md-3">
+                            @Html.ActionLink("📊 Reporte General", "NominasGeneral", "Reporte", null, new { @class = "btn btn-primary btn-block btn-report" })
+                        </div>
+                        <div class="col-md-3">
+                            @Html.ActionLink("🏥 Por Especialidad", "Especialidad", "Reporte", null, new { @class = "btn btn-success btn-block btn-report" })
+                        </div>
+                        <div class="col-md-3">
+                            @Html.ActionLink("🌙 Guardias", "Guardias", "Reporte", null, new { @class = "btn btn-warning btn-block btn-report" })
+                        </div>
+                        <div class="col-md-3">
+                            @Html.ActionLink("💰 Deducciones", "Deducciones", "Reporte", null, new { @class = "btn btn-danger btn-block btn-report" })
+                        </div>
+                    </div>
+                    <div class="row" style="margin-top: 10px;">
+                        <div class="col-md-6">
+                            @Html.ActionLink("👨‍⚕️ Por Médico", "PorMedico", "Reporte", null, new { @class = "btn btn-info btn-block btn-report" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.ActionLink("🏠 Volver al Inicio", "Index", "Home", null, new { @class = "btn btn-secondary btn-block btn-report" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Estadísticas Adicionales -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fa fa-clock"></i> Horas Extra</h5>
+                        </div>
+                        <div class="alert alert-info">
+                            <strong>Total Horas Extra:</strong> @ViewBag.TotalHorasExtra horas<br>
+                            <strong>Promedio por Nómina:</strong> @(ViewBag.TotalNominas > 0 ? Math.Round((decimal)ViewBag.TotalHorasExtra / ViewBag.TotalNominas, 2) : 0) horas
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fa fa-gift"></i> Bonificaciones</h5>
+                        </div>
+                        <div class="alert alert-success">
+                            <strong>Total Bonos:</strong> S/. @String.Format("{0:N2}", ViewBag.TotalBonos)<br>
+                            <strong>Promedio por Nómina:</strong> S/. @(ViewBag.TotalNominas > 0 ? String.Format("{0:N2}", (decimal)ViewBag.TotalBonos / ViewBag.TotalNominas) : "0.00")
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5><i class="fa fa-minus-circle"></i> Deducciones</h5>
+                        </div>
+                        <div class="alert alert-warning">
+                            <strong>Total Deducciones:</strong> S/. @String.Format("{0:N2}", ViewBag.TotalDeducciones)<br>
+                            <strong>Promedio por Nómina:</strong> S/. @(ViewBag.TotalNominas > 0 ? String.Format("{0:N2}", (decimal)ViewBag.TotalDeducciones / ViewBag.TotalNominas) : "0.00")
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Previa de Nóminas Recientes -->
+            @if (Model != null && Model.Any())
+            {
+                <div class="card">
+                    <div class="card-header">
+                        <h4><i class="fa fa-list-alt"></i> Últimas 10 Nóminas Registradas</h4>
+                    </div>
+                    <div class="table-container">
+                        <table class="table table-striped table-hover">
+                            <thead class="thead-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Médico</th>
+                                    <th>Especialidad</th>
+                                    <th>Fecha Pago</th>
+                                    <th>Salario Base</th>
+                                    <th>Total a Pagar</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var nomina in Model.Take(10))
+                                {
+                                    <tr>
+                                        <td><strong>@nomina.NominaId</strong></td>
+                                        <td>
+                                            <strong>@nomina.NombreMedico</strong><br>
+                                            <small class="text-muted">Lic: @nomina.LicenciaMedico</small>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-info">@nomina.Especialidad</span>
+                                        </td>
+                                        <td>@nomina.FechaPago.ToString("dd/MM/yyyy")</td>
+                                        <td>S/. @String.Format("{0:N2}", nomina.SalarioBase)</td>
+                                        <td>
+                                            <strong class="text-success">S/. @String.Format("{0:N2}", nomina.TotalPagar)</strong>
+                                        </td>
+                                        <td>
+                                            @if (nomina.TotalPagar > nomina.SalarioBase)
+                                            {
+                                                <span class="badge badge-success">Con Bonos</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-secondary">Base</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    @if (Model.Count > 10)
+                    {
+                        <div class="text-center" style="padding: 15px;">
+                            @Html.ActionLink("Ver Todas las Nóminas (" + Model.Count + ")", "NominasGeneral", "Reporte", null, new { @class = "btn btn-outline-primary" })
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <h4>No hay nóminas registradas</h4>
+                    <p>Aún no se han registrado nóminas en el sistema.</p>
+                    @Html.ActionLink("Registrar Nueva Nómina", "Create", "Nomina", null, new { @class = "btn btn-primary" })
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<script>
+    // Animación simple para las tarjetas de estadísticas
+    $(document).ready(function() {
+        $('.stat-card').each(function(index) {
+            $(this).delay(index * 200).animate({opacity: 1}, 500);
+        });
+    });
+</script>
